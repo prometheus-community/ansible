@@ -1,8 +1,10 @@
 ---
 ancestor:
 releases:
-  0.30.3:
+  0.31.0:
     changes: {}
+    release_date: '2026-11-16'
+  0.30.3:
     release_date: '2026-10-16'
   0.30.2:
     changes:
