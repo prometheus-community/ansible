@@ -14,7 +14,7 @@
     dest: "/etc/systemd/system/{{ _common_service_name }}.service"
     owner: root
     group: root
-    mode: 0644
+    mode: "0644"
   become: true
   notify:
     - "{{ ansible_parent_role_names | first }} : Restart {{ _common_service_name }}"
@@ -33,7 +33,7 @@
   become: true
   notify:
     - "{{ ansible_parent_role_names | first }} : Restart {{ _common_service_name }}"
-  when: (_common_config_dir)
+  when: (_common_config_dir | length > 0)
   tags:
     - "{{ ansible_parent_role_names | first | regex_replace(ansible_collection_name ~ '.', '') }}"
     - configure
@@ -45,7 +45,7 @@
     dest: "{{ _common_config_dir }}/web_config.yml"
     owner: "{{ _common_system_user }}"
     group: "{{ _common_system_group }}"
-    mode: 0644
+    mode: "0644"
   become: true
   notify:
     - "{{ ansible_parent_role_names | first }} : Restart {{ _common_service_name }}"
@@ -55,7 +55,6 @@
     - configure
     - "{{ ansible_parent_role_names | first | regex_replace(ansible_collection_name ~ '.', '') }}_configure"
 
-#
 # - name: "Configure {{ _common_service_name }}"
 #   ansible.builtin.template:
 #     # src: "{{ ansible_parent_role_paths | first }}/templates/{{ _common_service_name }}.yml.j2"

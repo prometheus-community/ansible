@@ -20,7 +20,7 @@
     _common_system_group: "{{ systemd_exporter_system_group }}"
     _common_system_user: "{{ systemd_exporter_system_user }}"
     _common_config_dir: "{{ systemd_exporter_config_dir }}"
-    _common_binary_unarchive_opts: ['--strip-components=1']
+    _common_binary_unarchive_opts: ["--strip-components=1"]
   tags:
     - systemd_exporter_install
 
@@ -29,7 +29,7 @@
     name: prometheus.prometheus._common
     tasks_from: selinux.yml
   vars:
-    _common_selinux_port: "{{ systemd_exporter_web_listen_address | urlsplit('port') }}"
+    _common_selinux_port: "{{ ('//' ~ systemd_exporter_web_listen_address) | ansible.builtin.urlsplit('port') }}"
   when: ansible_facts['selinux'].status == "enabled"
   tags:
     - systemd_exporter_configure

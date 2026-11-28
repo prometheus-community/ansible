@@ -4,6 +4,99 @@ Prometheus.Prometheus Release Notes
 
 .. contents:: Topics
 
+v0.31.0
+=======
+
+v0.30.3
+=======
+
+v0.30.2
+=======
+
+Bugfixes
+--------
+
+- fix(_common): replace deprecated vars dictionary access (https://github.com/prometheus-community/ansible/pull/869)
+- fix(prometheus): use ansible_facts for fqdn (https://github.com/prometheus-community/ansible/pull/870)
+- fix: Update molecule driver schema (https://github.com/prometheus-community/ansible/pull/871)
+
+v0.30.1
+=======
+
+Bugfixes
+--------
+
+- fix: optionally mask diff output for alertmanager (https://github.com/prometheus-community/ansible/pull/838)
+
+v0.30.0
+=======
+
+Minor Changes
+-------------
+
+- feat: Add Ansible Core 2.21 support (https://github.com/prometheus-community/ansible/pull/807)
+
+v0.29.2
+=======
+
+v0.29.1
+=======
+
+Bugfixes
+--------
+
+- fix(cadvisor): Fix command line continuation (https://github.com/prometheus-community/ansible/pull/785)
+- fix(roles/_common): package_facts to gather details from all managers (https://github.com/prometheus-community/ansible/pull/771)
+
+v0.29.0
+=======
+
+Minor Changes
+-------------
+
+- feat(cadvisor): Add cAdvisor housekeeping (https://github.com/prometheus-community/ansible/pull/770)
+
+v0.28.1
+=======
+
+v0.28.0
+=======
+
+Minor Changes
+-------------
+
+- minor: Update Alma metadata (https://github.com/prometheus-community/ansible/pull/743)
+
+v0.27.7
+=======
+
+v0.27.6
+=======
+
+Bugfixes
+--------
+
+- fix: pin bcrypt < 5 to resolve passlib compatibility issues (https://github.com/prometheus-community/ansible/pull/722)
+
+v0.27.5
+=======
+
+Bugfixes
+--------
+
+- fix: remove trailing space in dependencies when using APT (https://github.com/prometheus-community/ansible/pull/650)
+
+v0.27.4
+=======
+
+Bugfixes
+--------
+
+- fix(_common): Fix missing tags for binary install dir check (https://github.com/prometheus-community/ansible/pull/669)
+
+v0.27.3
+=======
+
 v0.27.1
 =======
 

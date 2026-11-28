@@ -3,23 +3,24 @@
 [Unit]
 Description=Prometheus Node Exporter
 After=network-online.target
+Wants=network-online.target
 
 [Service]
 Type=simple
 User={{ node_exporter_system_user }}
 Group={{ node_exporter_system_group }}
 ExecStart={{ node_exporter_binary_install_dir }}/node_exporter \
-{% for collector in node_exporter_enabled_collectors -%}
-{%   if not collector is mapping %}
-    '--collector.{{ collector }}' \
-{%   else -%}
-{%     set name, options = (collector.items()|list)[0] -%}
+{% for collector in node_exporter_enabled_collectors %}
+{%   if collector is mapping %}
+{%     set name, options = (collector.items() | list)[0] %}
     '--collector.{{ name }}' \
-{%     for k,v in options|dictsort %}
+{%     for k, v in options | dictsort %}
     '--collector.{{ name }}.{{ k }}={{ v }}' \
-{%     endfor -%}
-{%   endif -%}
-{% endfor -%}
+{%     endfor %}
+{%   else %}
+    '--collector.{{ collector }}' \
+{%   endif %}
+{% endfor %}
 {% for collector in node_exporter_disabled_collectors %}
     '--no-collector.{{ collector }}' \
 {% endfor %}
@@ -32,6 +33,12 @@ ExecStart={{ node_exporter_binary_install_dir }}/node_exporter \
 {% endif %}
 {% if node_exporter_web_disable_exporter_metrics %}
     '--web.disable-exporter-metrics' \
+{% endif %}
+{% if node_exporter_log_level and node_exporter_log_level in ['debug', 'info', 'warn', 'error']  %}
+    '--log.level={{ node_exporter_log_level }}' \
+{% endif %}
+{% if node_exporter_log_format and node_exporter_log_format in ['logfmt', 'json'] %}
+    '--log.format={{ node_exporter_log_format }}' \
 {% endif %}
 {% if node_exporter_version is version('1.5.0', '>=') and
       node_exporter_web_listen_address is iterable and
