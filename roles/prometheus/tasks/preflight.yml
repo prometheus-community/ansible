@@ -71,7 +71,7 @@
       prometheus_alert_rules_files includes files with the .rules extension.
       If they contain legacy Prometheus 1.x rules, convert them to YAML,
       either manually (see https://prometheus.io/docs/prometheus/2.55/migration/#recording-rules-and-alerts)
-      or with promtool update rules from Prometheus 2.5 or older.
+      or with promtool update rules from Prometheus 2.5.0.
       The role validates rule files with promtool check rules during deployment, so legacy files will fail.
 
       If the rules are already in YAML format, rename the files to .yml or .yaml to avoid this notice.
