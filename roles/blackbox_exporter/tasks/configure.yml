@@ -40,6 +40,7 @@
     owner: "{{ blackbox_exporter_system_user }}"
     group: "{{ blackbox_exporter_system_group }}"
     mode: "0644"
+    validate: "{{ blackbox_exporter_binary_install_dir }}/blackbox_exporter --config.check --config.file=%s"
   become: true
   notify:
     - reload blackbox_exporter
