@@ -19,6 +19,7 @@ jobs:
       role-repos: ${{ steps.discover.outputs.result }}
     container:
       image: quay.io/prometheus/golang-builder:base
+    if: github.repository == 'prometheus-community/ansible' # Don't run this workflow on forks.
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -41,6 +42,7 @@ jobs:
     strategy:
       matrix:
         include: ${{ fromJson(needs.discover-role-repos.outputs.role-repos) }}
+    if: github.repository == 'prometheus-community/ansible' # Don't run this workflow on forks.
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
