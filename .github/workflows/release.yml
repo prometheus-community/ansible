@@ -41,7 +41,7 @@ jobs:
         run: "antsibull-changelog generate -v"
 
       - name: "Update collection version"
-        uses: mikefarah/yq@aaf140c3af176b2e6cff7200ccbd5d7339910a48 # v4.54.3
+        uses: mikefarah/yq@f2944b823f84906a127dbd29e4c2a3e60c4e550e # v4.54.3
         with:
           cmd: yq -i '.version = "${{ steps.version.outputs.next-version }}"' 'galaxy.yml'
 
