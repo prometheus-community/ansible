@@ -38,7 +38,7 @@ jobs:
     container:
       image: quay.io/prometheus/golang-builder:base
     env:
-      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GITHUB_TOKEN: ${{ github.token }}
     strategy:
       matrix:
         include: ${{ fromJson(needs.discover-role-repos.outputs.role-repos) }}
