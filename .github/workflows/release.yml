@@ -1,7 +1,7 @@
 ---
 name: Ansible collection release
 on:
-  pull_request_target: # zizmore: ignore[dangerous-triggers]
+  pull_request_target: # zizmor: ignore[dangerous-triggers]
     types:
       - closed
 
@@ -24,7 +24,7 @@ jobs:
 
       - name: "Calculate next version"
         id: version
-        uses: gardar/version-drafter-action@event-triggers # zizmore: ignore[unpinned-uses] # Until PR gets merged: https://github.com/patrickjahns/version-drafter-action/pull/343
+        uses: gardar/version-drafter-action@event-triggers # zizmor: ignore[unpinned-uses] # Until PR gets merged: https://github.com/patrickjahns/version-drafter-action/pull/343
         env:
           GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
 
@@ -32,7 +32,7 @@ jobs:
         run: antsibull-changelog release -v --version "${{ steps.version.outputs.next-version }}"
 
       - name: "Run antsichaut"
-        uses: gardar/antsichaut@fix-missing-changes # zizmore: ignore[unpinned-uses]
+        uses: gardar/antsichaut@fix-missing-changes # zizmor: ignore[unpinned-uses]
         with:
           GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
           since_version: "${{ steps.version.outputs.current-version }}"
@@ -41,7 +41,7 @@ jobs:
         run: "antsibull-changelog generate -v"
 
       - name: "Update collection version"
-        uses: mikefarah/yq@master
+        uses: mikefarah/yq@aaf140c3af176b2e6cff7200ccbd5d7339910a48 # v4.54.3
         with:
           cmd: yq -i '.version = "${{ steps.version.outputs.next-version }}"' 'galaxy.yml'
 

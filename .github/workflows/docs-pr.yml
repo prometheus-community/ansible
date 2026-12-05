@@ -6,11 +6,14 @@ concurrency:
   cancel-in-progress: true
 
 on:
-  pull_request_target: # zizmore: ignore[dangerous-triggers]
+  pull_request_target: # zizmor: ignore[dangerous-triggers]
     types: [opened, synchronize, reopened, closed]
 
 env:
   GHP_BASE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+
+permissions:
+  contents: read
 
 jobs:
   get-tags:
