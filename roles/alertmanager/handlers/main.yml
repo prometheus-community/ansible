@@ -7,6 +7,8 @@
     name: alertmanager
     state: restarted
   register: alertmanager_restarted
+  when:
+    - not ansible_check_mode
 
 - name: Reload alertmanager
   listen: "reload alertmanager"
@@ -14,4 +16,6 @@
   ansible.builtin.systemd:
     name: alertmanager
     state: reloaded
-  when: alertmanager_restarted is not defined
+  when:
+    - alertmanager_restarted is not defined
+    - not ansible_check_mode
