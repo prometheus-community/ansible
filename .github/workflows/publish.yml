@@ -5,6 +5,10 @@ on:
     tags:
       - "*"
   workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
   release:
     runs-on: ubuntu-latest
@@ -19,8 +23,10 @@ jobs:
 
       - name: "Upload built collection to release"
         uses: svenstaro/upload-release-action@29e53e917877a24fad85510ded594ab3c9ca12de # 2.11.5
+        permissions:
+          contents: write
         with:
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          repo_token: ${{ github.token }}
           file: ${{ steps.build-collection.outputs.artifact-filename }}
           file_glob: true
           tag: ${{ github.ref }}

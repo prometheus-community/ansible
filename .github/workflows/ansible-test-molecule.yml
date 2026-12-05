@@ -11,6 +11,9 @@ on:
         default: '["stable-2.14"]'
         type: string
 
+permissions:
+  contents: read
+
 jobs:
   discover-molecule-scenarios:
     runs-on: ubuntu-latest
