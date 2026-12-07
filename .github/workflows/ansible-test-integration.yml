@@ -26,6 +26,9 @@ on:
         type: string
         default: ":"
 
+permissions:
+  contents: read
+
 jobs:
   ansible-test-integration:
     runs-on: ubuntu-latest
@@ -56,4 +59,4 @@ jobs:
             printf '%s\n' '${{ matrix.ansible-core-versions }}' > .ansible-test-core-ref
             ${{ inputs.pre-test-cmd }}
         env:
-          GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
+          GITHUB_TOKEN: "${{ github.token }}"

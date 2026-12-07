@@ -4,7 +4,8 @@ on:
   pull_request_target: # zizmor: ignore[dangerous-triggers]
     types:
       - closed
-
+permissions:
+  contents: read
 jobs:
   release:
     if: |
@@ -26,15 +27,17 @@ jobs:
         id: version
         uses: gardar/version-drafter-action@event-triggers # zizmor: ignore[unpinned-uses] # Until PR gets merged: https://github.com/patrickjahns/version-drafter-action/pull/343
         env:
-          GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
+          GITHUB_TOKEN: "${{ github.token }}"
 
       - name: "Generate new version in changelog.yaml"
-        run: antsibull-changelog release -v --version "${{ steps.version.outputs.next-version }}"
+        env:
+          next_version: ${{ steps.version.outputs.next-version }}
+        run: antsibull-changelog release -v --version "${next_version}"
 
       - name: "Run antsichaut"
         uses: gardar/antsichaut@fix-missing-changes # zizmor: ignore[unpinned-uses]
         with:
-          GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
+          GITHUB_TOKEN: "${{ github.token }}"
           since_version: "${{ steps.version.outputs.current-version }}"
 
       - name: "Update Changelog.rst"
@@ -42,8 +45,10 @@ jobs:
 
       - name: "Update collection version"
         uses: mikefarah/yq@f2944b823f84906a127dbd29e4c2a3e60c4e550e # v4.54.3
+        env:
+          next_version: ${{ steps.version.outputs.next-version }}
         with:
-          cmd: yq -i '.version = "${{ steps.version.outputs.next-version }}"' 'galaxy.yml'
+          cmd: yq -i '.version = "${next_version}"' 'galaxy.yml'
 
       - name: "Write changelog and version"
         uses: stefanzweifel/git-auto-commit-action@d0b01107b5db882071f96de5dd4b54961ea93f4c # v7.2.1
@@ -62,4 +67,4 @@ jobs:
         id: release-publish
         uses: release-drafter/release-drafter@d1a19e60e81a7e650d00a7de9277f87e439117ea # v7.11.0
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
