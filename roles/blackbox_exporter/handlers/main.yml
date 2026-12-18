@@ -7,6 +7,8 @@
     name: blackbox_exporter
     state: restarted
   register: blackbox_exporter_restarted
+  when:
+    - not ansible_check_mode
 
 - name: Reload blackbox_exporter
   listen: "reload blackbox_exporter"
@@ -14,4 +16,6 @@
   ansible.builtin.systemd:
     name: blackbox_exporter
     state: reloaded
-  when: blackbox_exporter_restarted is not defined
+  when:
+    - blackbox_exporter_restarted is not defined
+    - not ansible_check_mode

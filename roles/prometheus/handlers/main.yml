@@ -7,6 +7,8 @@
     name: prometheus
     state: restarted
   register: prometheus_restarted
+  when:
+    - not ansible_check_mode
 
 - name: Reload prometheus
   listen: "reload prometheus"
@@ -14,4 +16,6 @@
   ansible.builtin.systemd:
     name: prometheus
     state: reloaded
-  when: prometheus_restarted is not defined
+  when:
+    - prometheus_restarted is not defined
+    - not ansible_check_mode

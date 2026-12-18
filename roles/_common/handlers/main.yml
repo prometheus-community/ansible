@@ -6,6 +6,8 @@
     daemon_reload: true
     name: "{{ _common_service_name }}"
     state: restarted
+  when:
+    - not ansible_check_mode
 
 - name: "Reload {{ _common_service_name }}"
   # listen: "reload_service"
@@ -13,3 +15,5 @@
   ansible.builtin.service:
     name: "{{ _common_service_name }}"
     state: reloaded
+  when:
+    - not ansible_check_mode
