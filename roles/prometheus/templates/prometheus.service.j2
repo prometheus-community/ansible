@@ -88,7 +88,10 @@ ProtectSystem=full
 {% endif %}
 
 {% if http_proxy is defined %}
-Environment="HTTP_PROXY={{ http_proxy }}"{% if https_proxy is defined %} "HTTPS_PROXY={{ https_proxy }}{% endif %}"
+Environment="HTTP_PROXY={{ http_proxy }}"
+{% endif %}
+{% if https_proxy is defined %}
+Environment="HTTPS_PROXY={{ https_proxy }}"
 {% endif %}
 
 SyslogIdentifier=prometheus

@@ -50,6 +50,8 @@ def test_files(host, files):
      "enable-feature=remote-write-receiver"),
     ("/etc/systemd/system/prometheus.service",
      "TimeoutStopSec=1min"),
+    ("/etc/systemd/system/prometheus.service",
+     '^Environment="HTTP_PROXY=http://127.0.0.1:3128"$'),
 ])
 def test_file_contents(host, file, content):
     f = host.file(file)
