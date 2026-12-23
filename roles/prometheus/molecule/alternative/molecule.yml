@@ -90,5 +90,6 @@ provisioner:
                 replacement: 127.0.0.1:9115  # Blackbox exporter.
         prometheus_version: 2.25.2
         prometheus_stop_timeout: 1min
+        http_proxy: "http://127.0.0.1:3128"
         prometheus_binary_url: "https://github.com/prometheus/prometheus/releases/download/v{{ prometheus_version\
                                 \ }}/prometheus-{{ prometheus_version }}.linux-amd64.tar.gz"
